@@ -1,0 +1,440 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadratic Solver & Grading System</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #e63946;
+            --border-radius: 10px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 18px 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-header i {
+            font-size: 1.5rem;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dee2e6;
+        }
+        
+        .error {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+        
+        .result {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .result h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .result p {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .grade-scale {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f0f4ff;
+            border-radius: var(--border-radius);
+        }
+        
+        .grade-scale h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .grade-scale ul {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+        
+        .grade-scale li {
+            padding: 5px 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quadratic Solver & Grading System</h1>
+            <p class="subtitle">Enter values carefully and click "Compute". Errors will be shown below each field if any.</p>
+        </header>
+        
+        <div class="content-grid">
+            <!-- Quadratic Solver -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🧮</span>
+                    Quadratic Equation Solver
+                </div>
+                <div class="card-body">
+                    <p>Solve equations of the form: ax² + bx + c = 0</p>
+                    
+                    <div class="form-group">
+                        <label for="a">Coefficient a:</label>
+                        <input type="number" id="a" step="any" placeholder="Enter coefficient a" required />
+                        <div id="aError" class="error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="b">Coefficient b:</label>
+                        <input type="number" id="b" step="any" placeholder="Enter coefficient b" required />
+                        <div id="bError" class="error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="c">Coefficient c:</label>
+                        <input type="number" id="c" step="any" placeholder="Enter coefficient c" required />
+                        <div id="cError" class="error"></div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn-primary" onclick="solveQuadratic()">
+                            <span class="icon">🔍</span>
+                            Compute
+                        </button>
+                        <button type="reset" class="btn-secondary" onclick="clearQuadratic()">
+                            <span class="icon">🔄</span>
+                            Reset
+                        </button>
+                    </div>
+                    
+                    <div id="quadResult" class="result"></div>
+                </div>
+            </div>
+            
+            <!-- Grading System -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📊</span>
+                    Grading System
+                </div>
+                <div class="card-body">
+                    <p>Enter a score between 0 and 100 to calculate the corresponding grade.</p>
+                    
+                    <div class="form-group">
+                        <label for="score">Enter Score (0–100):</label>
+                        <input type="number" id="score" min="0" max="100" placeholder="Enter your score" required />
+                        <div id="scoreError" class="error"></div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn-primary" onclick="calculateGrade()">
+                            <span class="icon">📈</span>
+                            Compute
+                        </button>
+                        <button type="reset" class="btn-secondary" onclick="clearGrade()">
+                            <span class="icon">🔄</span>
+                            Reset
+                        </button>
+                    </div>
+                    
+                    <div id="gradeResult" class="result"></div>
+                    
+                    <div class="grade-scale">
+                        <h4>Grading Scale:</h4>
+                        <ul>
+                            <li>85-100: A+</li>
+                            <li>75-84: A</li>
+                            <li>65-74: B+</li>
+                            <li>60-64: B</li>
+                            <li>55-59: C+</li>
+                            <li>50-54: C</li>
+                            <li>0-49: D</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Quadratic Solver & Grading System &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // Clear messages for quadratic
+        function clearQuadratic() {
+            document.getElementById('quadResult').innerHTML = '';
+            ['aError', 'bError', 'cError'].forEach(id => document.getElementById(id).textContent = '');
+        }
+
+        function solveQuadratic() {
+            clearQuadratic();
+            let a = parseFloat(document.getElementById('a').value);
+            let b = parseFloat(document.getElementById('b').value);
+            let c = parseFloat(document.getElementById('c').value);
+
+            let valid = true;
+            if (isNaN(a)) { 
+                document.getElementById('aError').textContent = 'Please enter a valid number for a.'; 
+                valid = false; 
+            }
+            else if (a === 0) { 
+                document.getElementById('aError').textContent = 'a cannot be zero in a quadratic equation.'; 
+                valid = false; 
+            }
+
+            if (isNaN(b)) { 
+                document.getElementById('bError').textContent = 'Please enter a valid number for b.'; 
+                valid = false; 
+            }
+            if (isNaN(c)) { 
+                document.getElementById('cError').textContent = 'Please enter a valid number for c.'; 
+                valid = false; 
+            }
+
+            if (!valid) return;
+
+            let D = b*b - 4*a*c;
+            let output = `<h3><span class="icon">📝</span> Solution:</h3><p>Discriminant (D) = <span class="highlight">${D.toFixed(3)}</span></p>`;
+
+            if (D > 0) {
+                let root1 = (-b + Math.sqrt(D)) / (2*a);
+                let root2 = (-b - Math.sqrt(D)) / (2*a);
+                output += `<p>Two distinct real roots:</p>
+                           <p>x₁ = <span class="highlight">${root1.toFixed(3)}</span>, x₂ = <span class="highlight">${root2.toFixed(3)}</span></p>`;
+            } else if (D === 0) {
+                let root = -b / (2*a);
+                output += `<p>One real repeated root:</p><p>x = <span class="highlight">${root.toFixed(3)}</span></p>`;
+            } else {
+                let real = (-b / (2*a)).toFixed(3);
+                let imag = (Math.sqrt(-D) / (2*a)).toFixed(3);
+                output += `<p>Two complex conjugate roots:</p>
+                           <p>x₁ = <span class="highlight">${real} + ${imag}i</span>, x₂ = <span class="highlight">${real} - ${imag}i</span></p>`;
+            }
+            document.getElementById('quadResult').innerHTML = output;
+        }
+
+        // Clear messages for grade
+        function clearGrade() {
+            document.getElementById('gradeResult').innerHTML = '';
+            document.getElementById('scoreError').textContent = '';
+        }
+
+        function calculateGrade() {
+            clearGrade();
+            let score = parseInt(document.getElementById('score').value);
+            if (isNaN(score)) {
+                document.getElementById('scoreError').textContent = 'Please enter a number between 0 and 100.';
+                return;
+            }
+            if (score < 0 || score > 100) {
+                document.getElementById('scoreError').textContent = 'Score must be between 0 and 100.';
+                return;
+            }
+
+            let grade;
+            if (score >= 85) grade = 'A+';
+            else if (score >= 75) grade = 'A';
+            else if (score >= 65) grade = 'B+';
+            else if (score >= 60) grade = 'B';
+            else if (score >= 55) grade = 'C+';
+            else if (score >= 50) grade = 'C';
+            else grade = 'D';
+
+            let gradeClass = '';
+            if (grade === 'A+' || grade === 'A') gradeClass = 'success';
+            else if (grade === 'B+' || grade === 'B') gradeClass = 'warning';
+            else gradeClass = 'danger';
+
+            document.getElementById('gradeResult').innerHTML = `
+                <h3><span class="icon">🎓</span> Grade Result:</h3>
+                <p>Score: <span class="highlight">${score}</span> → Grade: <span class="highlight" style="color: ${gradeClass === 'success' ? '#4bb543' : gradeClass === 'warning' ? '#ffcc00' : '#e63946'}">${grade}</span></p>
+            `;
+        }
+    </script>
+</body>
+</html>
