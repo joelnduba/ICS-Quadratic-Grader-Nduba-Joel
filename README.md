@@ -1,1 +1,0 @@
-# ICS-Quadratic-Grader-Nduba-Joel
